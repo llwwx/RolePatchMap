@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "added": 1,
+    "removed": 0,
+    "edited": 1,
+    "review_blocks": 0
+  },
+  "details": {
+    "added": [
+      "demo"
+    ],
+    "removed": [],
+    "edits": [
+      {
+        "id": "q",
+        "role_before": "user",
+        "role_after": "user",
+        "text_changed": true,
+        "removed_variables": [],
+        "added_variables": [],
+        "relative_position_changed": false
+      }
+    ],
+    "review_ids": []
+  }
+}

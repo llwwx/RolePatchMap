@@ -1,0 +1,32 @@
+{
+  "before": [
+    {
+      "id": "s",
+      "role": "system",
+      "text": "Be factual",
+      "variables": []
+    },
+    {
+      "id": "q",
+      "role": "user",
+      "text": "Question",
+      "variables": [
+        "q"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "q",
+      "role": "user",
+      "text": "Question",
+      "variables": []
+    },
+    {
+      "id": "s",
+      "role": "user",
+      "text": "Be factual",
+      "variables": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "edited": 2,
+    "review_blocks": 2
+  },
+  "details": {
+    "added": [],
+    "removed": [],
+    "edits": [
+      {
+        "id": "q",
+        "role_before": "user",
+        "role_after": "user",
+        "text_changed": false,
+        "removed_variables": [
+          "q"
+        ],
+        "added_variables": [],
+        "relative_position_changed": true
+      },
+      {
+        "id": "s",
+        "role_before": "system",
+        "role_after": "user",
+        "text_changed": false,
+        "removed_variables": [],
+        "added_variables": [],
+        "relative_position_changed": true
+      }
+    ],
+    "review_ids": [
+      "q",
+      "s"
+    ]
+  }
+}
