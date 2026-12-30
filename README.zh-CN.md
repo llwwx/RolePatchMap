@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="RolePatchMap · 角色、变量契约、顺序及文本差异；可选择输出逐行 diff" width="100%">
 
-**角色、变量契约、顺序及文本差异；可选择输出逐行 diff**
+**找出位置编号未变、相对顺序却改变的提示词块。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+将 `a, s, b` 反转，系统块 `s` 仍在中间，但两个用户块都跨过了它。新加入的开发者块 `p` 也需要按策略复核。
+
+```bash
+python rolepatchmap.py examples/crossings.json --json
+```
+
+[输入](examples/crossings.json) → [完整报告](examples/crossings.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"added":1,"removed":0,"edited":3,"review_blocks":2}
+```
+
+## 为什么要复核两个 ID
+
+只对两版共有的 ID 比较先后顺序。任意两个块的顺序反转时，两者都发生了相对移动。两次线性扫描就能找出所有这类块，无须枚举全部组合。只在开头插入一块不会导致其余块被判移动。
+
+设置 `review_protected_additions: true` 可复核 `protected_roles` 中角色的新增块，默认角色为 `system` 和 `developer`。示例中的 `details.review_ids` 为 `["p","s"]`。默认允许新增。只有开启 `include_diff` 才会在报告中显示文本差异，工具不判断指令语义。
 
 ## 为什么用 RolePatchMap
 

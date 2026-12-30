@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="RolePatchMap · Show what changed in prompt blocks by stable ID and role." width="100%">
 
-**Show what changed in prompt blocks by stable ID and role.**
+**Spot prompt blocks that changed order even when their index stayed the same.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Reversing `a, s, b` leaves the system block `s` in the middle. Both user blocks now sit on the opposite side of it. A new developer block `p` also needs approval under this policy.
+
+```bash
+python rolepatchmap.py examples/crossings.json --json
+```
+
+[Input](examples/crossings.json) → [Full report](examples/crossings.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"added":1,"removed":0,"edited":3,"review_blocks":2}
+```
+
+## Why two IDs need review
+
+The checker compares the order of retained IDs. A block moved relative to another when their order reverses. Two linear scans find all such blocks without listing every pair. Adding a block before the retained sequence alone does not count as movement.
+
+Set `review_protected_additions: true` to include new blocks whose role appears in `protected_roles` (default `system`, `developer`). In the example `details.review_ids` is `["p","s"]`. Insertions remain allowed by default. Text is excluded from reports unless `include_diff` is enabled. The check cannot infer prompt meaning.
 
 ## Why RolePatchMap?
 
@@ -119,7 +141,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Not a semantic comparison or an instruction precedence engine. Edits to protected-role blocks and removals from any block require review; added blocks are allowed.
+Not a semantic comparison or an instruction precedence engine. Edits to protected-role blocks and removals from any block require review; new blocks are allowed unless the protected-addition check is enabled.
 
 ## Development
 

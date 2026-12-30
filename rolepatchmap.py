@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Show what changed in prompt blocks by stable ID and role."""
 
 from __future__ import annotations
 
@@ -44,12 +44,38 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "RolePatchMap"
 TAGLINE = "Show what changed in prompt blocks by stable ID and role."
+
+
+def _crossed(before, after):
+    """Mark both ends of every order inversion, including a stationary middle ID."""
+    positions = {key: i for i, key in enumerate(after)}
+    crossed = set()
+    maximum = -1
+    for key in before:
+        index = positions[key]
+        if index < maximum:
+            crossed.add(key)
+        maximum = max(maximum, index)
+    minimum = len(after)
+    for key in reversed(before):
+        index = positions[key]
+        if index > minimum:
+            crossed.add(key)
+        minimum = min(minimum, index)
+    return crossed
 
 
 def analyze(data, base_dir):
@@ -84,7 +110,10 @@ def analyze(data, base_dir):
     common = a.keys() & b.keys()
     aa = [i for i in a if i in common]
     bb = [i for i in b if i in common]
-    moved = {x for a_id, b_id in zip(aa, bb, strict=True) if a_id != b_id for x in (a_id, b_id)}
+    moved = _crossed(aa, bb)
+    review_additions = data.get("review_protected_additions", False)
+    if not isinstance(review_additions, bool):
+        raise ValueError("review_protected_additions must be a boolean")
     include_diff = data.get("include_diff", False)
     if not isinstance(include_diff, bool):
         raise ValueError("include_diff must be boolean")
@@ -123,6 +152,8 @@ def analyze(data, base_dir):
     removed = sorted(a.keys() - b.keys())
     added = sorted(b.keys() - a.keys())
     issues.extend(removed)
+    if review_additions:
+        issues.extend(key for key in added if b[key][0] in pr)
     return report(
         not issues,
         {
@@ -146,12 +177,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

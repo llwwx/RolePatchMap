@@ -1,0 +1,49 @@
+{
+  "before": [
+    {
+      "id": "a",
+      "role": "user",
+      "text": "a",
+      "variables": []
+    },
+    {
+      "id": "s",
+      "role": "system",
+      "text": "s",
+      "variables": []
+    },
+    {
+      "id": "b",
+      "role": "user",
+      "text": "b",
+      "variables": []
+    }
+  ],
+  "after": [
+    {
+      "id": "b",
+      "role": "user",
+      "text": "b",
+      "variables": []
+    },
+    {
+      "id": "s",
+      "role": "system",
+      "text": "s",
+      "variables": []
+    },
+    {
+      "id": "a",
+      "role": "user",
+      "text": "a",
+      "variables": []
+    },
+    {
+      "id": "p",
+      "role": "developer",
+      "text": "policy",
+      "variables": []
+    }
+  ],
+  "review_protected_additions": true
+}

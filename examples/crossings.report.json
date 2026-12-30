@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "added": 1,
+    "removed": 0,
+    "edited": 3,
+    "review_blocks": 2
+  },
+  "details": {
+    "added": [
+      "p"
+    ],
+    "removed": [],
+    "edits": [
+      {
+        "id": "a",
+        "role_before": "user",
+        "role_after": "user",
+        "text_changed": false,
+        "removed_variables": [],
+        "added_variables": [],
+        "relative_position_changed": true
+      },
+      {
+        "id": "b",
+        "role_before": "user",
+        "role_after": "user",
+        "text_changed": false,
+        "removed_variables": [],
+        "added_variables": [],
+        "relative_position_changed": true
+      },
+      {
+        "id": "s",
+        "role_before": "system",
+        "role_after": "system",
+        "text_changed": false,
+        "removed_variables": [],
+        "added_variables": [],
+        "relative_position_changed": true
+      }
+    ],
+    "review_ids": [
+      "p",
+      "s"
+    ]
+  }
+}
