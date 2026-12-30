@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.zh-CN.svg" alt="RolePatchMap · 角色、变量契约、顺序及文本差异；可选择输出逐行 diff" width="100%">
-
-**找出位置编号未变、相对顺序却改变的提示词块。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/RolePatchMap/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="RolePatchMap · 中间的块没挪位，顺序却变了" width="100%">
+
+**比较结构化提示词的角色、文本、变量和顺序，找出跨过受保护块的调整。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
-</div>
-
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 将 `a, s, b` 反转，系统块 `s` 仍在中间，但两个用户块都跨过了它。新加入的开发者块 `p` 也需要按策略复核。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python rolepatchmap.py examples/crossings.json --json
@@ -22,11 +18,20 @@ python rolepatchmap.py examples/crossings.json --json
 
 [输入](examples/crossings.json) → [完整报告](examples/crossings.report.json)，`REVIEW`，退出码 `1`。
 
+<img src="assets/concept.zh-CN.svg" alt="s 仍在第 2 位，两个用户块却都越过了它。新增的开发者块 p 同样需要复核。" width="100%">
+
+> 复核 s 和 p。只比较绝对行号，会漏掉系统块前后用户指令的对调。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"added":1,"removed":0,"edited":3,"review_blocks":2}
 ```
+
+</details>
 
 ## 为什么要复核两个 ID
 
@@ -40,7 +45,9 @@ python rolepatchmap.py examples/crossings.json --json
 - 必需变量消失。
 - 重排改变了相对顺序。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · review_blocks" width="100%">
+## 工作原理
+
+按稳定 ID 对齐两版内容，分别记录新增、删除、文本修改、角色和变量变化。只比较两版共有块的相对顺序，避免把单纯的下标变化误判为移动。
 
 ## 快速开始
 
@@ -58,11 +65,7 @@ rolepatchmap examples/clean.json --json
 rolepatchmap examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="RolePatchMap 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-按稳定 ID 对齐两版内容，分别记录新增、删除、文本修改、角色和变量变化。只比较两版共有块的相对顺序，避免把单纯的下标变化误判为移动。
+<img src="assets/demo.zh-CN.svg" alt="RolePatchMap 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -144,6 +147,8 @@ rolepatchmap [-h] [--version] [--json] input
 删除任意块、更换角色或移除变量均需复核。受保护角色的文本、变量或相对顺序有变时也需复核。新增块默认允许。结构对比不能判断语义或指令优先级。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

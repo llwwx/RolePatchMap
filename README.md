@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="RolePatchMap · Show what changed in prompt blocks by stable ID and role." width="100%">
-
-**Spot prompt blocks that changed order even when their index stayed the same.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/RolePatchMap/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="RolePatchMap · The middle block never moved. Did it?" width="100%">
+
+**Review role, text, variable and ordering changes in structured prompts, including edits that cross protected blocks.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-</div>
-
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 Reversing `a, s, b` leaves the system block `s` in the middle. Both user blocks now sit on the opposite side of it. A new developer block `p` also needs approval under this policy.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python rolepatchmap.py examples/crossings.json --json
@@ -22,11 +18,20 @@ python rolepatchmap.py examples/crossings.json --json
 
 [Input](examples/crossings.json) → [Full report](examples/crossings.report.json) · `REVIEW` · exit `1`.
 
+<img src="assets/concept.svg" alt="Block s stays in position 2 while both user blocks cross it. The added developer block p also requires review." width="100%">
+
+> Review s and p. An absolute line number would miss the change in which user instruction precedes the system block.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"added":1,"removed":0,"edited":3,"review_blocks":2}
 ```
+
+</details>
 
 ## Why two IDs need review
 
@@ -40,7 +45,9 @@ Set `review_protected_additions: true` to include new blocks whose role appears 
 - A required variable disappears.
 - A reorder changes relative precedence.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · review_blocks" width="100%">
+## How it works
+
+Align blocks by explicit stable identity, detect content edits, changed role authority, variable contract changes, additions/deletions and relative order changes among retained IDs. Move detection is based on relative ordering, not shifted absolute indexes.
 
 ## Quick start
 
@@ -58,11 +65,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 rolepatchmap examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="RolePatchMap terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Align blocks by explicit stable identity, detect content edits, changed role authority, variable contract changes, additions/deletions and relative order changes among retained IDs. Move detection is based on relative ordering, not shifted absolute indexes.
+<img src="assets/demo.svg" alt="RolePatchMap terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -144,6 +147,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Not a semantic comparison or an instruction precedence engine. Removing a block, changing its role or removing variables always requires review. Edits and relative moves in protected roles also require review. Additions are allowed unless the protected-addition check is enabled.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
