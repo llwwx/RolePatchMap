@@ -62,7 +62,7 @@ rolepatchmap examples/flagged.json
 
 ## 工作原理
 
-before 与 after 按稳定 id 对齐，逐块比较 role、text、variables 及相对顺序。检查受保护角色的修改和变量移除。
+按稳定 ID 对齐两版内容，分别记录新增、删除、文本修改、角色和变量变化。只比较两版共有块的相对顺序，避免把单纯的下标变化误判为移动。
 
 ## 集成示例
 
@@ -105,7 +105,7 @@ rolepatchmap examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`before` 与 `after` 的每项包含唯一 `id`、`role`、`text` 和变量名数组 `variables`。角色可选 `system`、`developer`、`user` 或 `assistant`。变量名须显式提供且不能重复，工具不会从模板语法推断变量。`protected_roles` 默认包含 `system` 和 `developer`。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -141,7 +141,7 @@ rolepatchmap [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-只做结构对比，不能推断语义影响。
+删除任意块、更换角色或移除变量均需复核。受保护角色的文本、变量或相对顺序有变时也需复核。新增块默认允许。结构对比不能判断语义或指令优先级。
 
 ## 开发验证
 

@@ -105,7 +105,7 @@ rolepatchmap examples/clean.json --json > report.json
 
 ## Input and output
 
-before and after lists of {id,role,text,variables:[unique str]}; protected_roles defaults to system/developer. Variable names supplied explicitly, not inferred from template syntax.
+Each block in `before` and `after` has a unique `id`, `role`, `text` and a `variables` array. Choose `system`, `developer`, `user` or `assistant` as the role. Supply unique variable names explicitly. The checker does not infer them from templates. The default `protected_roles` are `system` and `developer`.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -141,7 +141,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Not a semantic comparison or an instruction precedence engine. Edits to protected-role blocks and removals from any block require review; new blocks are allowed unless the protected-addition check is enabled.
+Not a semantic comparison or an instruction precedence engine. Removing a block, changing its role or removing variables always requires review. Edits and relative moves in protected roles also require review. Additions are allowed unless the protected-addition check is enabled.
 
 ## Development
 
